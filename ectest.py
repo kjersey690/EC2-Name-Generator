@@ -1,8 +1,10 @@
 import boto3
 from namegenv2 import RandomNameGen
+import os
+from dotenv import load_dotenv
 
 
-
+load_dotenv()
 #Gather user input
 INPUT_NUMBER = int(input('Please enter number of Ec2 instances.....'))
 INPUT_DEPARTMENT = input('Please enter your department.......')
@@ -17,7 +19,7 @@ for names in ec2newname:
     # Define the instance parameters
     AMI_ID = 'ami-0513e1762a1831e15' # Replace with a valid AMI ID for your region
     INSTANCE_TYPE = 't2.micro'
-    KEY_NAME = 'Apachewebservertest' # Replace with an existing key pair name. This will only run locally due to static key pair.
+    KEY_NAME = os.getenv('AWS_KEY_NAME') # Replace with an existing key pair name. This will only run locally due to static key pair.
    
     # Launch the instance with tags
     # Instance name created through iteration of ec2newname list
